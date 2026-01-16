@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS Cafe Jatimulyo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+        
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fafaf9; }
+        h1, h2 { font-family: 'Playfair Display', serif; }
+
+        /* Preloader Estetik */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #27272a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 1s ease;
+        }
+
+        /* Background Hero bertema Cafe */
+        .hero-bg {
+            background: linear-gradient(rgba(44, 24, 16, 0.7), rgba(44, 24, 16, 0.7)), 
+                        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .nav-text-outline {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .coffee-gradient {
+            background: linear-gradient(135deg, #451a03 0%, #78350f 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="text-center">
+            <i class="fas fa-coffee text-amber-500 text-5xl animate-bounce"></i>
+            <p class="text-white mt-4 tracking-widest font-light">Loading....</p>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 p-6 flex justify-between items-center text-white transition-all duration-500" id="navbar">
+        <div class="text-2xl font-bold nav-text-outline">
+            <i class="fas fa-mug-hot text-amber-500 mr-2"></i>GIS <span class="text-amber-500 italic">Cafe</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest items-center">
+            <a href="#about" class="nav-text-outline hover:text-amber-400 transition">Beranda</a>
+            <a href="#spatial-data" class="nav-text-outline hover:text-amber-400 transition">Data Spasial</a>
+            <a href="#creator" class="nav-text-outline hover:text-amber-400 transition">Pembuat</a>
+            <a href="indexmap.html" class="coffee-gradient px-6 py-2 rounded-full transition shadow-lg hover:scale-105 transform border border-amber-800/50">Buka Peta</a>
+        </div>
+    </nav>
+
+    <header class="h-screen hero-bg flex items-center justify-center text-center px-4">
+        <div class="max-w-4xl" id="about">
+            <span class="text-amber-400 font-semibold tracking-[0.3em] uppercase mb-4 block" data-aos="fade-down">Spatial Analysis Project</span>
+            <h1 class="text-5xl md:text-8xl text-white mb-6 leading-tight" data-aos="fade-up">Menjelajahi Aroma <br> Jatimulyo</h1>
+            <p class="text-lg md:text-xl text-stone-300 mb-10 font-light max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                Peta tematik interaktif yang menyajikan persebaran lokasi kopi dan ruang kreatif di Kelurahan Jatimulyo melalui perspektif Geografis.
+            </p>
+            <div data-aos="zoom-in" data-aos-delay="400">
+                <a href="indexmap.html" class="coffee-gradient text-white px-10 py-4 rounded-full text-lg font-semibold transition inline-block shadow-2xl hover:shadow-amber-900/40">
+                    Mulai Eksplorasi <i class="fas fa-location-arrow ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="spatial-data" class="py-24 bg-stone-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-stone-800 mb-4" data-aos="fade-up">Lapisan Data Spasial</h2>
+                <p class="text-stone-500" data-aos="fade-up">Informasi geografis yang membentuk peta interaktif ini</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-b-4 border-amber-600" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 coffee-gradient rounded-2xl flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Titik Persebaran (Point)</h3>
+                    <p class="text-stone-500 text-sm leading-relaxed">Representasi lokasi cafe dan bangunan komersial yang dikumpulkan melalui data survei lapangan dan digitasi.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-b-4 border-amber-800" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 coffee-gradient rounded-2xl flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Jaringan Jalan (Line)</h3>
+                    <p class="text-stone-500 text-sm leading-relaxed">Analisis aksesibilitas berdasarkan hierarki jalan di Jatimulyo, mulai dari jalan utama hingga jalan lingkungan.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-b-4 border-amber-900" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 coffee-gradient rounded-2xl flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-draw-polygon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Batas Administrasi (Polygon)</h3>
+                    <p class="text-stone-500 text-sm leading-relaxed">Luasan wilayah Kelurahan Jatimulyo yang menjadi batasan area studi (Scope of Analysis).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="creator" class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto coffee-gradient rounded-[3rem] overflow-hidden shadow-2xl flex flex-col md:flex-row" data-aos="fade-up">
+                <div class="md:w-1/2 h-80 md:h-auto relative bg-stone-800 flex items-center justify-center overflow-hidden">
+                   <img src="images/gambar.jpeg" 
+                    alt="Foto Penyusun" 
+                    class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+    
+                <div class="absolute bottom-6 left-0 w-full text-center">
+                <p class="text-amber-400 tracking-[0.3em] text-xs font-bold nav-text-outline">STUDENT ID CARD</p>
+                </div>
+                </div>
+                
+                <div class="md:w-1/2 p-12 flex flex-col justify-center text-white">
+                    <h2 class="text-4xl font-bold mb-2">Penyusun</h2>
+                    <div class="w-20 h-1 bg-amber-500 mb-8"></div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="text-stone-400 text-[10px] uppercase tracking-widest font-bold">Nama Lengkap</label>
+                            <p class="text-xl font-semibold text-white">Mohammad Satriyo Megahti L</p>
+                        </div>
+
+                        <div>
+                            <label class="text-stone-400 text-[10px] uppercase tracking-widest font-bold">Nomor Induk Mahasiswa (NIM)</label>
+                            <p class="text-xl font-mono text-amber-400 tracking-wider">23201109</p>
+                        </div>
+
+                        <div>
+                            <label class="text-stone-400 text-[10px] uppercase tracking-widest font-bold">Instansi / Universitas</label>
+                            <p class="text-stone-200">Institut Asia Malang</p>
+                        </div>
+                        
+                        <div class="pt-6 flex gap-4">
+                            <a href="https://www.instagram.com/str.yooo?igsh=MXEwYmJ6dHFid2M0bw==" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-amber-600 hover:border-amber-600 transition duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-amber-600 hover:border-amber-600 transition duration-300">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-stone-50 text-center border-t border-stone-200">
+        <p class="text-stone-400 text-sm">&copy; 2026 WebGIS Cafe Jatimulyo | Designed with Passion</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => { preloader.style.opacity = '0'; setTimeout(() => preloader.remove(), 1000); }, 1500);
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 80) {
+                nav.classList.add('bg-stone-900/90', 'backdrop-blur-md', 'py-4');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.remove('bg-stone-900/90', 'backdrop-blur-md', 'py-4');
+                nav.classList.add('py-6');
+            }
+        });
+    </script>
+    <div id="transition-overlay" style="
+    position: fixed; top: 0; left: 100%; width: 100%; height: 100%;
+    background: #2c1810; z-index: 99999;
+    transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex; justify-content: center; align-items: center;">
+    <i class="fas fa-mug-hot fa-3x text-amber-500 animate-pulse"></i>
+</div>
+
+<script>
+    // Efek saat halaman baru terbuka (tirai terbuka ke kiri)
+    window.addEventListener('DOMContentLoaded', () => {
+        const overlay = document.getElementById('transition-overlay');
+        overlay.style.left = '0'; // Pastikan mulai dari tengah
+        setTimeout(() => {
+            overlay.style.left = '-100%'; // Geser keluar ke kiri
+        }, 50);
+    });
+
+    // Fungsi klik tombol untuk pindah halaman
+    document.querySelectorAll('a').forEach(link => {
+        // Cek jika link menuju ke indexmap.html
+        if (link.getAttribute('href') === 'indexmap.html') {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.href;
+                const overlay = document.getElementById('transition-overlay');
+                overlay.style.left = '0'; // Tutup layar ke tengah
+                setTimeout(() => {
+                    window.location.href = target;
+                }, 500); // Sinkron dengan durasi transisi CSS
+            });
+        }
+    });
+</script>
+</body>
+</html>
